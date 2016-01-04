@@ -85,3 +85,36 @@ static plugin_t plugins[] = {
                           .close = plugin_myplugin_close },
 }
 ```
+
+libdrakvuf
+----------
+
+### windows_system_map_lookup
+
+This functionis used to resolve OS symbols based on the Rekall profile provided at startup. The signature is the following:
+
+```c 
+status_t windows_system_map_lookup(
+        const char *rekall_profile,
+        const char *symbol,
+        const char *subsymbol,
+        addr_t *address,
+        addr_t *size)
+{
+```
+
+Input parameters are:
+* `rekall_profile` is the name of the Rekall profile (usually accessible through the `rekall_profile` element of a `drakvuf_t` structure). 
+* `symbol` is the name of the symbol too look up. It should be a valid symbol name.
+* `subsymbol` 
+  * If `subsymbol` is `NULL` the API looks up a *constant* and returns its value in the `address` output parameter
+  * If `subsymbol` is provided it is used up to look up the offset of the member of the *structure* provided in `symbol`. The offset of the structure member is returned in the `address` output parameter.
+  * If `subsymbol` and `size` are not `NULL` the size of the `symbol` structure is returned in the `size` output parameter
+
+Examples:
+```c
+windows_system_map_lookup(profile,"IDTLEN",NULL,*address,NULL); // address = 2048
+windows_system_map_lookup(profile,"_LIST_ENTRY32","Blink",*address,NULL); // address = 4
+windows_system_map_lookup(profile,"_LIST_ENTRY32","",NULL,*size); // size = 8
+windows_system_map_lookup(profile,"_LIST_ENTRY32","Blink",*address,*size); // address = 4; size = 8
+``` 
