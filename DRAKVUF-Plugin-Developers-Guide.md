@@ -91,7 +91,7 @@ libdrakvuf
 
 ### windows_system_map_lookup
 
-This functionis used to resolve OS symbols based on the Rekall profile provided at startup. The signature is the following:
+This function is used to resolve OS symbols based on the Rekall profile provided at startup. The signature is the following:
 
 ```c 
 status_t windows_system_map_lookup(
@@ -99,8 +99,7 @@ status_t windows_system_map_lookup(
         const char *symbol,
         const char *subsymbol,
         addr_t *address,
-        addr_t *size)
-{
+        addr_t *size);
 ```
 
 Input parameters are:
