@@ -5,7 +5,7 @@ The following XSM policy can be used to run DRAKVUF from a secondary control dom
    cd <where you have your Xen source>
    mkdir tools/flask/policy/policy/modules/drakvuf
 
-2. Edig tools/flask/policy/policy/modules.conf and change it to
+2. Edit tools/flask/policy/policy/modules.conf and change it to
 
    xen = off
    drakvuf = on
